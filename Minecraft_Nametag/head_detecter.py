@@ -12,7 +12,7 @@ MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/face_detector/"
              "blaze_face_short_range/float16/latest/blaze_face_short_range.tflite")
 
-# Change this to use a different font (.ttf or .otf)
+
 FONT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                          "mojangles.otf")
 FONT_SIZE = 22
@@ -26,11 +26,10 @@ class Face_Detector:
         self.cam.set(cv.CAP_PROP_FRAME_WIDTH, 1280)
         self.cam.set(cv.CAP_PROP_FRAME_HEIGHT, 720)
         self.cam.set(cv.CAP_PROP_BUFFERSIZE, 1)
-        self.result = None  # latest detection, set by the callback
+        self.result = None
         self.font = ImageFont.truetype(FONT_PATH, 20)
 
     def on_result(self, result, output_image, timestamp_ms):
-        # Runs on MediaPipe's thread, so only store here and draw in the main loop
         self.result = result
 
     def draw(self, frame):
@@ -44,13 +43,12 @@ class Face_Detector:
             nametag_gap_y=y-70
             nametag_padding_x=70
             nametag_height=round((box.width+2*nametag_padding_x)/7.7)
-            padding=round(nametag_height/10)  # 1 of the tag's 10 "Minecraft pixels"
+            padding=round(nametag_height/10) 
 
-            # Pick the font size that makes the text fill the height between the paddings
+           
             _, top, _, bottom = ImageFont.truetype(FONT_PATH, 100).getbbox(text, anchor="ls")
             font = ImageFont.truetype(FONT_PATH, round(100*(nametag_height-2*padding)/(bottom-top)))
-
-            # Size the rectangle around the text at that font size
+          
             left, top, right, bottom = font.getbbox(text, anchor="ls")
             center_x = x+box.width//2
             rect_left = center_x-(right-left)//2-padding
@@ -90,7 +88,7 @@ class Face_Detector:
 
                     frame = cv.flip(frame, 1)
 
-                    # OpenCV gives BGR, MediaPipe wants RGB
+                  
                     rgb_frame = cv.cvtColor(frame, cv.COLOR_BGR2RGB)
                     mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
 
