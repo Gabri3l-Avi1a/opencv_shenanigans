@@ -99,7 +99,7 @@ class Face_Detector:
                     self.draw(frame)
                     cv.imshow("Live Webcam", frame)
 
-                    # Press q to quit
+                  
                     if cv.waitKey(1) & 0xFF == ord("q"):
                         break
         finally:
